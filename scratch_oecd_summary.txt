@@ -1,0 +1,451 @@
+OECD Science, Technology 
+and Innovation Outlook 2025
+Driving Change in a Shifting Landscape
+OECD Science, Technology and Innovation Outlook 2025   Driving Change in a Shifting Landscape
+
+OECD Science, Technology 
+and Innovation Outlook
+2025
+DRIVING CHANGE IN A SHIFTING LANDSCAPE
+
+This work was approved and declassified by the Committee for Scientific and Technological Policy on 19/09/2025.
+This document, as well as any data and map included herein, are without prejudice to the status of or sovereignty over
+any territory, to the delimitation of international frontiers and boundaries and to the name of any territory, city or area.
+The statistical data for Israel are supplied by and under the responsibility of the relevant Israeli authorities. The use of
+such data by the OECD is without prejudice to the status of the Golan Heights, East Jerusalem and Israeli settlements in
+the West Bank under the terms of international law.
+Note by the Republic of Türkiye
+The information in this document with reference to “Cyprus” relates to the southern part of the Island. There is no single
+authority representing both Turkish and Greek Cypriot people on the Island. Türkiye recognises the Turkish Republic of
+Northern Cyprus (TRNC). Until a lasting and equitable solution is found within the context of the United Nations, Türkiye
+shall preserve its position concerning the “Cyprus issue”.
+Note by all the European Union Member States of the OECD and the European Union
+The Republic of Cyprus is recognised by all members of the United Nations with the exception of Türkiye. The
+information in this document relates to the area under the effective control of the Government of the Republic of Cyprus.
+Please cite this publication as:
+OECD (2025), OECD Science, Technology and Innovation Outlook 2025: Driving Change in a Shifting Landscape, OECD 
+Publishing, Paris, https://doi.org/10.1787/5fe57b90-en.
+ISBN 978-92-64-56934-8 (print)
+ISBN 978-92-64-39942-6 (PDF)
+ISBN 978-92-64-44886-5 (HTML)
+OECD Science, Technology and Innovation Outlook
+ISSN 2518-6272 (print)
+ISSN 2518-6167 (online)
+Photo credits: Cover © Master1305/Shutterstock.com.
+Corrigenda to OECD publications may be found at: 
+https://www.oecd.org/en/publications/support/corrigenda.html.
+© OECD 2025
+   Attribution 4.0 International (CC BY 4.0)
+This work is made available under the Creative Commons Attribution 4.0 International licence. By using this work, you accept to be bound by the terms of this licence 
+(https://creativecommons.org/licenses/by/4.0/).
+Attribution –
+ you must cite the work.
+Translations  – you must cite the original work, identify changes to the original and add the following text: In the event of any discrepancy between the original work and the 
+translation, only the text of the original work should be considered valid.
+Adaptations – you must cite the original work and add the following text: This is an adaptation of an original work by the OECD. The opinions expressed and arguments employed in 
+this adaptation should not be reported as representing the official views of the OECD or of its Member countries.
+Third-party material – the licence does not apply to third-party material in the work. If using such material, you are responsible for obtaining permission from the third party and for 
+any claims of infringement.
+You must not use the OECD logo, visual identity or cover image without express permission or suggest the OECD endorses your use of the work.
+Any dispute arising under this licence shall be settled by arbitration in accordance with the Permanent Court of Arbitration (PCA) Arbitration Rules 2012. The seat of arbitration shall 
+be Paris (France). The number of arbitrators shall be one.
+   3 
+OECD SCIENCE, TECHNOLOGY AND INNOVATION OUTLOOK 2025 © OECD 2025 
+  
+Foreword 
+The OECD Science, Technology and Innovation Outlook 2025  reviews key trends in science, technology 
+and innovation (STI) policy in OECD countries and major partner economies. This edition comes at a time 
+of accelerating technological change, intensifying geopolitical tensions and urgent demands for 
+transformative responses to economic and societal challenges. 
+The Outlook shows the importance of improving the effectiveness and efficiency of STI policies as they 
+aim to tackle broad goals and multiple priorities in a context of growing resource constraints. STI poli cies 
+should leverage synergies among goals, deploying complementary policy measures, promoting cross -
+government cooperation, and fostering public-private funding models. 
+A central theme of this edition is how countries can reconfigure scientific cooperatio n in an increasingly 
+fragmented geopolitical landscape, ensuring the openness that drives scientific advances while 
+simultaneously protecting economic security concerns. Another is how science systems themselves must 
+adapt – with new institutional arrangem ents, skills and incentives, if they are to contribute effectively to 
+transformative change through more multi-disciplinary approaches. 
+The Outlook also explores the growing convergence of technologies such as artificial intelligence, 
+biotechnology and qua ntum computing, which are reshaping innovation processes and demand novel 
+types of policy support. It highlights the potential of more granular approaches that better appreciate  
+industrial structures and assess the impact of policy interventions to mobilise diverse actors around shared 
+missions. It also shows how governments can strengthen their capacity for foresight, policy 
+experimentation and strategic intelligence to remain agile in the face of uncertainty.  
+Taken together, these insights underline that STI policy is at a turning point. The ability of governments to 
+mobilise science, technology and innovation for transformative change, while navigating geopolitical 
+pressures and rapid technological shifts, will be decisive in shaping the future . 
+4    
+OECD SCIENCE, TECHNOLOGY AND INNOVATION OUTLOOK 2025 © OECD 2025 
+  
+Acknowledgements 
+The 2025 edition of the OECD Science, Technology and Innovation Outlook was prepared under the aegis 
+of the OECD Committee for Scientific and Technological Policy (CSTP), with input from its working parties. 
+The 2025 edition is a collective effort co-ordinated by the Science and Technology Policy Division of the 
+OECD Directorate for Science, Technology and Innovation. Michael Keenan served as overall co-ordinator 
+and Sylvain Fraccola as publication and communication co -ordinator. Blandine Serve co -ordinated 
+statistical inputs. The publication was produced under the guidance of Alessandra Colecchia, Head of the 
+Science and Technology Policy Division. 
+Chapter 1, “ Mobilising science, technology and innovation policies for transformative change ”, was 
+prepared by Michael Keenan, Jessica Ambler, Mario Cervantes and Blandine Serve, with contributions by 
+Philippe Larrue and  Charles McIvor (OECD Directorate for Science, Technology and Innovation).  The 
+chapter benefited from review and comments by Simon Bennett (International Energy Agency). 
+Chapter 2, “ Reconfiguring scientific co -operation in a changing geopolitical environment ”, was prepared 
+by Michael Keenan, Yoran Beldengrun, Carthage Smith and Blandine Serve, with contributions by 
+Alan Paic and Hyunkyeong Yun (OECD Directorate for Science, Technology and Innovation). The chapter 
+benefited from review and comments by  Joachim Pohl (OECD Directorate for Financial and Enterprise 
+Affairs). The authors are grateful to the presenters at two CSTP workshops related to the chapter’s topic, 
+and in particular to Andrew James (University of Manchester), who provided written inputs and comments 
+on the chapter.  
+Chapter 3, “Expanding the benefits of STI investments”, was prepared by Caroline Paunov, Sandra Planes-
+Satorra and Luke Mackle  (OECD Directorate for Science, Technology and Innovation).  It builds on work 
+carried out by the Working Party on Innovation and Technology Policy. The chapter benefited from review 
+and comments from Andrew Paterson (OECD Centre for Entrepreneurship, SMEs, Regions and Cities). 
+Chapter 4, “ How science systems need to adapt to support transformative change ”, was prepared by 
+Carthage Smith, Andrea -Rosalinde Hofer, Frederi c Sgard, Masatoshi Shimosuka and Gemma Volpicelli 
+(OECD Directorate for Science, Technology and Innovation ). It builds on work carried out by the OECD 
+Global Science Forum. 
+Chapter 5, “Technology convergence: Trends, prospects and policies”, was prepared by David Winickoff, 
+Claire Jolly, Alistair Nolan, Douglas Robinson and Marit Undseth ( OECD Directorate for Science, 
+Technology and Innovation), with contributions by Daniel Nadal. The chapter draws on recent work by the 
+Working Party on Biote chnology, Nanotechnology and Converging Technologies and the OECD Space 
+Forum. 
+Chapter 6, “An ecosystems approach to industrial policy ”, was prepared by Damiano Morando, under the 
+supervision and guidance of Antoine Dechezleprêtre and Guy Lalanne  (Productivity, Innovation and 
+Entrepreneurship Division of the OECD Directorate for Science, Technology and Innovation). The authors 
+are grateful to Hélène Dernis for her support in preparing some of the key figures included in th e chapter, 
+to Charles McIvor for va luable discussions, and to the authors of the ecosystem papers on which this 
+chapter draws : Antoine Dechezleprêtre, Hélène Dernis, Luis Diaz, Milenko Fadic, Guy Lalanne, 
+Francesco Losma, Sara Romaniega Sancho and Lea Samek.  
+   5 
+OECD SCIENCE, TECHNOLOGY AND INNOVATION OUTLOOK 2025 © OECD 2025 
+  
+Chapter 7, “ Tools for agility: Actionable strategic intelligence and policy experimentation ”, was prepared 
+by Caroline Paunov, Douglas Robinson, Sandra Planes -Satorra and Isabella López Trejos  (OECD 
+Directorate for Science, Technology and Innovation). It builds on work carried out on strategic intelligence 
+by the Working Party on Biotechnology, Nanotechnology and Converging Technologies  and on policy 
+experimentation by the Working Party on Innovation and Technology Policy.  
+All chapters were reviewed by Alessandra Colecchia, Jens Lundsgaard and Jerry Sheehan (OECD 
+Directorate for Science, Technology and Innovation).  
+The Outlook also benefited from comments by CSTP delegates and from discussions at  the 125th and 
+126th Sessions of the CSTP in November 2024 and April 2025, respectively.  
+Thanks are also due to Silvia Appelt, Leonidas Aristodemou, Brigitte van Beuzekom, Hélène Dernis, 
+Fernando Galindo -Rueda, Petra Kelly, Guillaume Kpodar, Kuniko Matsumoto, Laurent Moussiegt and 
+Fabien Verger (OECD Directorate for Science, Techno logy and Innovation) for their helpful advice and 
+statistical inputs.  
+The authors are grateful to Emily Acas and Kyriakos Vogiatzis (OECD Directorate for Science, Technology 
+and Innovation) for their secretarial assistance and to Sebastian Ordelheide (OEC D Directorate for 
+Science, Technology and Innovation) for communications support. Special thanks are extended to 
+Jennifer Allain for editorial contributions and bibliographic research. 
+6    
+OECD SCIENCE, TECHNOLOGY AND INNOVATION OUTLOOK 2025 © OECD 2025 
+  
+Table of contents 
+Foreword 3 
+Acknowledgements 4 
+Abbreviations and acronyms 10 
+Executive summary 12 
+1 Mobilising science, technology and innovation policies for transformative change 14 
+Introduction 16 
+Action 1: Promote a policy agenda that contributes to broad transformative change  17 
+Action 2: Direct R&D funding for transformations in combination with non-directed measures 27 
+Action 3: Strengthen co-ordination with non-science, technology and innovation policy areas on 
+transformative change 33 
+Action 4: Mobilise public funding to crowd-in private finance for transformative change 37 
+Action 5: Promote transformative change rather than “business-as-usual” outcomes 40 
+Conclusions 44 
+References 45 
+Notes 52 
+2 Reconfiguring scientific co-operation in a changing geopolitical environment 57 
+Introduction 59 
+Recent trends in international STI co-operation 59 
+The growing securitisation of science, technology and innovation 65 
+Principles for governing science, technology and innovation securitisation  80 
+Conclusions 88 
+References 89 
+Notes 94 
+3 Expanding the benefits of investments in science, technology and innovation 102 
+Introduction 104 
+Why should policymakers care about broadening participation in science, technology and 
+innovation? 105 
+What are the implications for science, technology and innovation policy today?  107 
+Conclusions 116 
+References 117 
+   7 
+OECD SCIENCE, TECHNOLOGY AND INNOVATION OUTLOOK 2025 © OECD 2025 
+  
+4 How science systems need to adapt to support transformative change 121 
+Recalibrating science systems to address critical and urgent challenges  123 
+Building a productive scientific workforce with a diversity of talents 125 
+Enabling the catalytic role of research infrastructures 133 
+Closing the gap between science and society 136 
+Leveraging research assessment and incentives 142 
+Conclusions 145 
+References 146 
+Notes 150 
+5 Technology convergence: Trends, prospects and policies 154 
+Introduction 156 
+Understanding convergence 156 
+Cases of convergence 159 
+Conclusion 176 
+References 178 
+Notes 184 
+6 An ecosystems approach to industrial policy 185 
+Introduction 187 
+Delineating industrial ecosystems 190 
+Identifying the main challenges faced by industrial ecosystems 200 
+Conclusions 210 
+References 211 
+Notes 217 
+7 Tools for agility: Actionable strategic intelligence and policy experimentation 218 
+Introduction 220 
+Why agile policymaking is needed 220 
+Agile policy requirements: Six support actions 222 
+Strategic intelligence for agile and adaptive policy 224 
+Policy experimentation in practice 233 
+Challenges and policy responses to support wider policy agility 238 
+Conclusions 243 
+References 244 
+ 
+FIGURES 
+Figure 1.1. R&D trends by performing sectors in OECD countries, 2007-2023 18 
+Figure 1.2. R&D intensities, selected economies, 2013-2023 19 
+Figure 1.3. Trends and broad spending categories of government R&D budgets, OECD, 1991-2024 20 
+Figure 1.4. R&D budget by broad spending categories, selected economies, 2024 20 
+Figure 1.5. Estimates of R&D funding to societal goals, 2015-2023 21 
+Figure 1.6. Mix of selected policy instruments for public funding of research, development and innovation 27 
+Figure 1.7. Direct government funding and government tax support for business R&D, 2023 29 
+Figure 1.8. Shift in the government policy support mix for business R&D, 2000-2022 29 
+Figure 2.1. International scientific collaboration intensity, selected countries, 2013 and 2023 60 
+Figure 2.2. Trends in international scientific collaboration, selected countries, 2013-2023 61 
+Figure 2.3. China’s bilateral collaboration intensity trends in scientific publications, 1996-2023 61 
+Figure 2.4. Changes in collaboration between China and the United States, 2019-2023 62 
+Figure 2.5. Share of mobile PhD graduates, selected countries, 2015 and 2022 63 
+8    
+OECD SCIENCE, TECHNOLOGY AND INNOVATION OUTLOOK 2025 © OECD 2025 
+  
+Figure 2.6. International collaboration intensity in energy and environment SDG-relevant scientific output, 
+select countries, 2012 and 2022 64 
+Figure 2.7. Trends for main contributors to energy and environmental SDG scientific publications, 2008-2022 64 
+Figure 2.8. Three-part science, technology and innovation securitisation policy framework 66 
+Figure 2.9. Principles for governing science, technology and innovation securitisation that promote 
+proportionality, partnership and precision 81 
+Figure 3.1. Four key dimensions of participation in innovation and its outcomes 107 
+Figure 3.2. Average R&D investments of the top global 2 000 companies, 2023 108 
+Figure 3.3. Gender equality in senior management positions in national administrations, 2011 and 2021 114 
+Figure 3.4. Gender composition of research-funding organisations: Members of the highest decision-making 
+body 115 
+Figure 4.1. Scientific knowledge for transformative change 125 
+Figure 4.2. Change in STEM enrolment in higher education (2015 vs. 2022) in selected economies 127 
+Figure 4.3. Researchers per sector of employment 128 
+Figure 4.4. Share of female PhD graduates in different science fields in selected countries, 2022 130 
+Figure 4.5. The evolving science communication landscape 137 
+Figure 4.6. Relationship between research assessment/incentives, behaviour, scientific outputs and research 
+culture 143 
+Figure 5.1. The technology convergence process 159 
+Figure 6.1. Schematic representation of an industrial ecosystem 188 
+Figure 6.2. Production network of the energy-intensive ecosystem 192 
+Figure 6.3. Share of value added embodied in global final demand for motor vehicles, selected economies, 
+2018 193 
+Figure 6.4. Exports of capital goods used in renewable energy technologies, 2012 and 2021 194 
+Figure 6.5. Industries patenting in energy-intensive industry technologies, 2018-2022 195 
+Figure 6.6. Revealed technology advantage of economies in energy-intensive industry inventions, by industry, 
+2018-2022 196 
+Figure 6.7. Sectoral distribution of renewable energy vacancies in the United States, 2022 197 
+Figure 6.8. Share of renewable energy technologies owned by young firms, 2017-202 198 
+Figure 6.9. Top technologies in citations made by and received by energy-intensive industry-related patents 199 
+Figure 6.10. Share of renewable energy patents developed by public research organisations and universities, 
+worldwide, 2010-2021 200 
+Figure 6.11. Number of trade dependencies for OECD Member countries, by renewable energy product, 2012-
+2014 and 2019-2021 201 
+Figure 6.12. Demand for occupations in energy-intensive industries vs. manufacturing vacancies, 2022 202 
+Figure 6.13. Share of patents citing patents filed by academic institutions, automotive ecosystem, by firm age 
+and technology, 2000-2019 204 
+Figure 6.14. Patents in recycling or substitution of critical raw materials, 2017-2021 205 
+Figure 6.15. Relationship between technological specialisation and trade comparative advantage 206 
+Figure 6.16. Direct business support explicitly targeted to the energy-intensive industry ecosystem by 
+instrument type, average for 2019-2021 207 
+Figure 6.17. Public Research Development and Demonstration versus deployment support in renewable 
+energy, 2021 208 
+Figure 7.1. Incremental and dynamic policy cycles for stable and agile institutions 221 
+Figure 7.2. Six support actions to catalyse and inform agile policymaking 223 
+Figure 7.3. Randomised control trials 236 
+Figure 7.4. Core skills for public sector innovation 241 
+ 
+TABLES 
+Table 1.1. Synergies and tensions between diverse science, technology and innovation policy priorities 22 
+Table 1.2. Examples of science, technology and innovation policy priorities 23 
+Table 1.3. Policy options to support competitive sustainability transitions 24 
+Table 1.4. Policy options to support fair sustainability transitions 26 
+Table 1.5. Selected examples of science, technology and innovation policy measures to promote funding 
+agility and breakthroughs 31 
+Table 1.6. Examples of policy initiatives targeting the entire innovation chain 32 
+Table 1.7. Definitions of selected blended finance concepts and instruments 38 
+   9 
+OECD SCIENCE, TECHNOLOGY AND INNOVATION OUTLOOK 2025 © OECD 2025 
+  
+Table 1.8. Selected policy initiatives supporting private finance for sustainability and growth 39 
+Table 1.9. How science, technology and innovation policies can harness the dynamics of innovation 
+processes 42 
+Table 3.1. Examples of science, technology and innovation diffusion policies 111 
+Table 3.2. Examples of policy initiatives for women’s participation in science, technology and innovation 112 
+Table 4.1. Examples of international research infrastructure ecosystems supporting research related to socio-
+economic transformation 134 
+Table 6.1. Core sectors across OECD industrial ecosystem studies 191 
+Table 7.1. Matching strategic intelligence and policy experimentation to agile support actions 224 
+Table 7.2. Benefits and risks of policy innovation labs in science, technology and innovation policy 234 
+Table 7.3. Selected examples of policy innovation labs for science, technology and innovation policy 234 
+Table 7.4. Benefits and risks of regulatory sandboxes 235 
+Table 7.5. Selected examples of regulatory sandboxes for science, technology and innovation policy 235 
+Table 7.6. Benefits and risks from randomised control trials 237 
+Table 7.7. Selected examples of randomised control trials for science, technology and innovation policy from 
+Horizon 2020 238 
+ 
+ 
+ 
+ 
+10    
+OECD SCIENCE, TECHNOLOGY AND INNOVATION OUTLOOK 2025 © OECD 2025 
+  
+Abbreviations and acronyms 
+AI  Artificial intelligence 
+BCI  Brain-computer interface 
+CCS  Carbon capture and storage 
+CCU  Carbon capture and utilisation 
+CCUS  Carbon capture, utilisation and storage 
+CLACSO Latin American Council for Social Sciences  
+CPC  Co-operative patent classification 
+CSTP  Committee for Scientific and Technological Policy 
+EEG  Electroencephalogram  
+EII  Energy-intensive industry 
+EO  Earth observation 
+EU  European Union 
+EUR  Euro 
+FAIR  Findable, Accessible, Interoperable and Reusable 
+FTA  Forward-looking technology assessment 
+GDP  Gross domestic product 
+GERI  Global Ecosystem Research Infrastructure 
+GUF  General university funds 
+IP  Intellectual property 
+ISIC  International Standard Industrial Classification 
+JST  Japan Science and Technology 
+LLM  Large language model 
+LMIC  Low- and middle-income country 
+M&A  Mergers and acquisitions 
+METI  Ministry of Economy, Trade and Industry (Japan) 
+MOIP  Mission-oriented innovation policy 
+NASA  National Aeronautics and Space Administration (United States) 
+   11 
+OECD SCIENCE, TECHNOLOGY AND INNOVATION OUTLOOK 2025 © OECD 2025 
+  
+NSF  National Science Foundation 
+ODISSEI Open Data Infrastructure for Social Science and Economic Innovations 
+PIL  Policy innovation lab 
+PPP  Purchasing power parity 
+PRO  Public research organisation 
+R&D  Research and development 
+R&I  Research and innovation 
+RCT  Randomised control trial 
+RDD  Research, development and deployment 
+RDI  Research, development and innovation  
+ReICO  Research and Innovation Careers Observatory  
+RI  Research infrastructure 
+RTA  Revealed technological advantage 
+SDG  Sustainable Development Goal 
+SME  Small and medium-sized enterprise 
+SSH  Social sciences and humanities 
+STEM  Science, technology, engineering and mathematics 
+STI  Science, technology and innovation 
+STIP  Science, Technology and Innovation Policy (Database) 
+TA  Technology assessment 
+TiVA  Trade in Value Added 
+TRL  Technology-readiness level 
+TRUST  Trusted Research Using Safeguards and Transparency 
+USD  United States dollar 
+VC  Venture capital  
+12    
+OECD SCIENCE, TECHNOLOGY AND INNOVATION OUTLOOK 2025 © OECD 2025 
+  
+Executive summary 
+Driving Change in a Shifting Landscape 
+Global challenges, rising economic security concerns, and disruptive emerging and converging 
+technologies signify a new context for STI policy. Ensuring that STI policy remains fit -for-purpose in this 
+new and rapidly changing environment requires fundament al structural reforms that can improve the 
+effectiveness and efficiency of policy interventions, as well as continued attention to enhancing the 
+evidence base. The OECD Science, Technology and Innovation Outlook 2025  analyses the shifting 
+landscape and its  implications for STI systems, providing recommendations across seven chapters that 
+lay out STI policy reforms needed to drive ambitious change. 
+Leveraging policy complementarities to boost efficiency 
+Ambitious policy agendas, together with growing resourc e constraints, highlight the importance of 
+enhancing STI policy efficiencies. With annual government allocations for R&D f alling by 1.9% in 2024 in 
+the OECD area, STI policies need to intentionally leverage synergies and mitigate trade -offs between 
+different policy priorities so that STI support to national competitiveness, for example, can also contribute 
+to sustainability transitions. Governments also need to balance and exploit synergies between their direct 
+and indirect (e.g., tax incentives) support measures for R&D, since both can help accelerate transformative 
+change in complementary ways. Co -ordination between STI and non -STI policy areas should also be 
+strengthened. 
+Making research security proportionate, precise and shaped with partners  
+Rising geop olitical tensions and strategic competition in emerging technologies are contributing to a 
+growing securitisation of STI that is reconfiguring international STI collaborations. Public research systems 
+are increasingly affected as governments seek to simult aneously: promote advanced capabilities and 
+strategic autonomy in critical technology fields; protect sensitive knowledge through research security 
+measures; and project national interests through selective partnerships and science diplomacy. Protecting 
+sensitive research or academic collaborations can be done in ways that do not compromise research 
+quality, undermine innovation and fragment co-operation on shared global challenges. To do so, research 
+security policies must be proportionate, precise and dev eloped in close partnership with scientists, 
+businesses and other parts of government. 
+Broadening benefits through enhanced diffusion 
+Innovation activities typically cluster among leading firms, sectors, and regions due to economies of scale 
+and knowledge spillovers. Such clustering can lead to concentration of economic and societal benefits in 
+limited geographic areas. To broaden the impact, STI policies need to place greater emphasis on policies 
+and investments to promote diffusion and to translate innova tions into economy -wide productivity gains 
+and societal benefits. Widening participation in innovation is a key lever for expanding its benefits, since it 
+can enhance both the quality and societal relevance of technological development. Frontier-oriented STI 
+policies should also consider how diffusion and adoption policies can be integrated  into development 
+efforts pushing at the technological boundary.  
+   13 
+OECD SCIENCE, TECHNOLOGY AND INNOVATION OUTLOOK 2025 © OECD 2025 
+  
+Adapting public science systems  
+Structural reforms are also needed to enable national science system to better respond to the changing 
+policy context and enhance their contributions to major societal challenges. Key to such reforms is enabling 
+and valuing multidisciplinary research that can generate solutions to complex socio -economic challenges 
+that cut across disciplines and sectors. Reforms are also needed to develop a variety of transparent career-
+paths that recognise and enable mobility between academia and other sectors. Research infrastructures 
+need more flexible support and governance mechan isms to enable them to operate together to address 
+shared goals and promote transformative change. Academic research also needs to embrace greater 
+direct engagement with society through improved communication measures and citizen science 
+programmes. To ens ure these structural reforms take root, performance assessment and incentive 
+structures need to better recognise the variety of contributions to, and outputs from, science that are 
+necessary to promote innovation. At the same time, governments should conti nue to ensure the freedom 
+and autonomy of research, advance open science, and promote public trust in science.  
+Harnessing technology convergence  
+Promoting multi -disciplinary and cross -sectoral research becomes even more important as the 
+convergence of tec hnologies drives forward innovation. Four important technology areas – synthetic 
+biology, neurotechnology, quantum technologies and earth observation from space – illustrate these 
+processes. For example, artificial intelligence is enabling protein design to create molecules with novel 
+properties with the potential to enable personalised therapies , while its convergence with immersive 
+technologies offers opportunities to treat mental illness. Convergence is a process of integration involving 
+different discip lines and communities. Governments can enhance convergence by supporting 
+“convergence spaces”, which are physical, digital and technological infrastructures and platforms that can 
+foster deep forms of interdisciplinary research, engineering and innovation.  
+Adopting an ecosystems approach  
+Adopting an industrial ecosystem perspective that goes beyond sectoral boundaries to consider both 
+upstream and downstream industries can contribute to designing more effective industrial policies.  It can 
+also help governments to identify the full range of relevant stakeholders, including firms, start-ups, workers, 
+investors, suppliers and trade partners , to  design policies that better reflect the true complexity of the 
+industrial landscape.  Using the  approach, however, entails developing a robust data infrastructure that 
+brings together granular data from multiple sources to capture the ecosystem’s complexity. 
+Boosting policy agility through strategic intelligence and experimentation  
+To drive change in a shifting landscape, STI policymaking must be increasingly anticipatory and agile under 
+conditions of high u ncertainty. Practices such as strategic foresight, technology assessment, and policy 
+evaluation can provide timely insights through anticipatory and real-time evidence production, while policy 
+experimentation can enable testing of new ideas and critical evaluation of policy impacts. Together, these 
+approaches support evidence -based policymaking and boost policy agility. Fostering their use among 
+policymakers requires embedding them in national programmes and frameworks, increasing flexibility and 
+adaptability within bureaucratic structures, and investing in training programmes for public sector officials. 
+Ensuring there is a clear pathway for scaling up interventions that prove successful or phase down those 
+that fail is also key. 
+Through these reforms, STI systems can help drive ambitious change 
+These policy reforms will strengthen national innovation systems, helping them drive change that responds 
+to the shifting policy landscape and tackles future challenges.
