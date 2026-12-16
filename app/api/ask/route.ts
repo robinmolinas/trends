@@ -1,18 +1,47 @@
-/* Ask: write an answer to a brief from the atlas evidence only, with a free OpenRouter model.
+/* Ask: write an answer to a brief from the atlas evidence only, using OpenRouter's free router.
    Any failure returns a code; the page then falls back to keyword search. */
 import { buildPack, cleanAnswer, parseJson, promptFor } from "@/lib/ask";
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const FREE = [
-  "openrouter/free",
-  "nvidia/nemotron-3.5-super-vl:free",
-  "google/gemma-4-31b-it:free",
-  "google/gemma-4-26b-a4b-it:free",
-  "z-ai/glm-5.3:free",
-  "recursive/flint-v1.1:free",
-];
+const DEFAULT_MODEL = "openrouter/free";
+
+const ANSWER_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["headline", "aware", "do", "gap"],
+  properties: {
+    headline: { type: "string" },
+    aware: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["trend", "point", "cites"],
+        properties: {
+          trend: { type: "string" },
+          point: { type: "string" },
+          cites: { type: "array", items: { type: "string" } },
+        },
+      },
+    },
+    do: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["action", "trend", "cites"],
+        properties: {
+          action: { type: "string" },
+          trend: { type: "string" },
+          cites: { type: "array", items: { type: "string" } },
+        },
+      },
+    },
+    gap: { type: "string" },
+  },
+} as const;
 
 const hits = new Map<string, number[]>();
 
@@ -36,18 +65,24 @@ class UpstreamError extends Error {
   }
 }
 
+type FormatMode = "schema" | "json" | "plain";
 type CallResult = { text: string; resolvedModel: string; finishReason: string };
 
-async function call(model: string, prompt: string, key: string, timeoutMs: number, structured = true): Promise<CallResult> {
+async function call(model: string, prompt: string, key: string, timeoutMs: number, mode: FormatMode = "schema"): Promise<CallResult> {
   const payload: Record<string, unknown> = {
     model,
     messages: [{ role: "user", content: prompt }],
     temperature: 0.2,
-    max_tokens: 3000,
+    max_tokens: 2400,
   };
-  if (structured) {
+  if (mode === "schema") {
+    payload.response_format = {
+      type: "json_schema",
+      json_schema: { name: "trends_answer", strict: true, schema: ANSWER_SCHEMA },
+    };
+    payload.reasoning = { effort: "minimal", exclude: true };
+  } else if (mode === "json") {
     payload.response_format = { type: "json_object" };
-    payload.reasoning = { effort: "low", exclude: true };
   }
 
   const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
@@ -64,9 +99,8 @@ async function call(model: string, prompt: string, key: string, timeoutMs: numbe
 
   if (!r.ok) {
     const detail = (await r.text().catch(() => "")).slice(0, 220);
-    if (r.status === 400 && structured) {
-      return call(model, prompt, key, timeoutMs, false);
-    }
+    if (r.status === 400 && mode === "schema") return call(model, prompt, key, timeoutMs, "json");
+    if (r.status === 400 && mode === "json") return call(model, prompt, key, timeoutMs, "plain");
     throw new UpstreamError(r.status, detail);
   }
 
@@ -98,20 +132,21 @@ export async function POST(req: Request) {
 
   const pack = buildPack(q, typeof body.ind === "string" ? body.ind : "", typeof body.craft === "string" ? body.craft : "");
   const prompt = promptFor(q, pack);
-  const envModel = process.env.ASK_MODEL || process.env.KNOWLEDGE_GRAPH_LLM_MODEL || "";
-  const want = envModel && FREE.includes(envModel) ? envModel : FREE[0];
-  const queue = [want, ...FREE.filter((m) => m !== want)];
-  const deadline = Date.now() + 52_000;
+  const envModel = (process.env.ASK_MODEL || "").trim();
+  const model = envModel === DEFAULT_MODEL || envModel.endsWith(":free") ? envModel : DEFAULT_MODEL;
+  const deadline = Date.now() + 54_000;
 
-  for (const model of queue) {
+  for (let attempt = 1; attempt <= 2; attempt++) {
     const remaining = deadline - Date.now();
-    if (remaining < 5_000) break;
+    if (remaining < 10_000) break;
+    const timeoutMs = attempt === 1 ? Math.min(32_000, remaining) : remaining;
     try {
-      const res = await call(model, prompt, key, Math.min(22_000, remaining));
+      const res = await call(model, prompt, key, timeoutMs);
       const parsed = parseJson(res.text);
       const answer = cleanAnswer(parsed, pack);
       if (answer) return out({ ok: true, answer, ev: pack.ev, model: res.resolvedModel });
       console.error("[ask] invalid json response", {
+        attempt,
         model,
         resolvedModel: res.resolvedModel,
         finishReason: res.finishReason,
@@ -121,10 +156,10 @@ export async function POST(req: Request) {
       });
     } catch (e) {
       if (e instanceof UpstreamError) {
-        console.error("[ask] openrouter error", { model, status: e.status, detail: e.detail });
+        console.error("[ask] openrouter error", { attempt, model, status: e.status, detail: e.detail });
         if (e.status === 401 || e.status === 403) break;
       } else {
-        console.error("[ask] request failed", { model, error: e instanceof Error ? e.message : String(e) });
+        console.error("[ask] request failed", { attempt, model, error: e instanceof Error ? e.message : String(e) });
       }
     }
   }
