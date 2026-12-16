@@ -22,7 +22,7 @@ export default async function Page({ params }: P) {
   return (
     <div className="wrap tp">
       <Link className="back" href="/2027"><Icon.back />The 2027 chart</Link>
-      <div className="tp-hero">
+      <div className="tp-hero tp-anim">
         <Img t={t} sizes="(max-width:800px) 92vw, 460px" eager />
         <div>
           <div className="pl">
@@ -37,7 +37,7 @@ export default async function Page({ params }: P) {
           <p className="orig">In {t.n27} of {NS} reports for 2027. In the reports: {t.title}</p>
         </div>
       </div>
-      <ol className="tl" aria-label="This trend across two years">
+      <ol className="tl" data-reveal="" aria-label="This trend across two years">
         <li>
           <span className="y">2026</span>
           {r && g ? <><span className="p">{place26(r.r26)} on the chart</span><span><span className={`grade ${g[0]}`}>{g[1]}</span></span><span className="d">{r.happened}</span></>
@@ -48,11 +48,11 @@ export default async function Page({ params }: P) {
       <LensBox slug={slug} />
       <div className="tp-cols">
         <div>
-          <div className="blk"><h2>What it is</h2><p>{t.what}</p></div>
-          <div className="blk"><h2>Why it matters in 2027</h2><p>{t.why}</p></div>
-          <div className="blk"><h2>The other side</h2><p>{t.other}</p></div>
+          <div className="blk" data-reveal=""><h2>What it is</h2><p>{t.what}</p></div>
+          <div className="blk" data-reveal=""><h2>Why it matters in 2027</h2><p>{t.why}</p></div>
+          <div className="blk" data-reveal=""><h2>The other side</h2><p>{t.other}</p></div>
           {r && g ? (
-            <div className="blk">
+            <div className="blk" data-reveal="">
               <h2>The 2026 forecast, graded</h2>
               <div className="last">
                 <span className={`grade ${g[0]}`}>{g[1]}</span>
@@ -66,10 +66,10 @@ export default async function Page({ params }: P) {
           ) : null}
         </div>
         <div>
-          <div className="blk"><h2>What the 2027 reports say</h2><ul className="plain ev">{t.evidence.map((e, n) => <li key={n}><b>{e.pub}</b>: {e.claim}</li>)}</ul></div>
+          <div className="blk" data-reveal=""><h2>What the 2027 reports say</h2><ul className="plain ev">{t.evidence.map((e, n) => <li key={n}><b>{e.pub}</b>: {e.claim}</li>)}</ul></div>
         </div>
       </div>
-      <nav className="tp-nav" aria-label="Other trends">
+      <nav className="tp-nav" data-reveal="" aria-label="Other trends">
         <Link className="ib" href={`/trends/${pv.slug}`} aria-label={`Previous: ${pv.name}`}><Icon.back /><span>{q27(pv.r27)}. {pv.name}</span></Link>
         <Link className="ib" href={`/trends/${nx.slug}`} aria-label={`Next: ${nx.name}`}><span>{q27(nx.r27)}. {nx.name}</span><Icon.arrow /></Link>
       </nav>

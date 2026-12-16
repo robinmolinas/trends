@@ -6,6 +6,7 @@ import { GRADE, place } from "@/lib/format";
 import { lensName, lensPath, setLens as saveLens } from "@/lib/lens";
 import { rankTrends, terms, stem, type Answer, type PackLine } from "@/lib/ask";
 import { copyText } from "./chrome";
+import { AtlasCanvas } from "./atlas-canvas";
 import { Group, RowCard } from "./brief";
 import { Chip, Icon, Img } from "./ui";
 
@@ -21,32 +22,6 @@ type AskState =
 const smooth = (): ScrollBehavior => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
 const TITLE = "What 2027 means for you.";
 const SUB = "Start with your world, or with your brief.";
-
-/* Moving colour field behind the hero: CSS loops, plus a slight pull towards the pointer.
-   Pauses when the hero is off screen; still under reduced motion. */
-function Blobs() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current, host = el?.parentElement;
-    if (!el || !host || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let raf = 0, tx = 0, ty = 0, x = 0, y = 0;
-    const tick = () => {
-      x += (tx - x) * 0.06; y += (ty - y) * 0.06;
-      el.style.setProperty("--px", x.toFixed(2)); el.style.setProperty("--py", y.toFixed(2));
-      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.01 ? requestAnimationFrame(tick) : 0;
-    };
-    const move = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      const r = host.getBoundingClientRect();
-      tx = (e.clientX - r.left) / r.width - 0.5; ty = (e.clientY - r.top) / r.height - 0.5;
-      if (!raf) raf = requestAnimationFrame(tick);
-    };
-    const io = new IntersectionObserver(([en]) => el.classList.toggle("off", !en.isIntersecting));
-    io.observe(host); host.addEventListener("pointermove", move);
-    return () => { io.disconnect(); host.removeEventListener("pointermove", move); cancelAnimationFrame(raf); };
-  }, []);
-  return <div className="blobs" ref={ref} aria-hidden="true"><i className="b1" /><i className="b2" /><i className="b3" /><i className="b4" /></div>;
-}
 
 /* Hero title split into words for a once-only staggered entrance. */
 function Split({ text, from = 0 }: { text: string; from?: number }) {
@@ -203,8 +178,12 @@ export function Home({ ind: ind0 = "", craft: craft0 = "", tab: tab0 = "for" }: 
   return (
     <>
       <div className={"hero2" + (compact ? " compact" : "")}>
-        <Blobs />
+        <AtlasCanvas />
         <div className="wrap hc">
+          <div className="eyebrow">
+            <span className="ey-dots" aria-hidden="true"><i className="tech" /><i className="world" /><i className="people" /></span>
+            <span>2026 → 2027 Atlas · {TRENDS.length} trends · {NS} reports</span>
+          </div>
           <h1 aria-label={`${TITLE} ${SUB}`}>
             <span aria-hidden="true"><Split text={TITLE} /><span className="l2"><Split text={SUB} from={4} /></span></span>
           </h1>
@@ -361,20 +340,23 @@ const TILE = (() => {
 function IndustryTiles({ onPick }: { onPick: (ind: string, craft: string) => void }) {
   return (
     <>
-      <h2 className="h-sec">Or start with your industry</h2>
+      <h2 className="h-sec" data-reveal="">Or start with your industry</h2>
       <div className="inds">
         {INDUSTRIES.map((l, k) => {
           const t = BY[TILE[k]], b = l.cards.filter((x) => x.group === "outside").length;
           return (
-            <button key={l.id} className="tile ind" type="button" onClick={() => onPick(l.id, "")}>
+            <button key={l.id} className="tile ind" type="button" data-reveal="" style={{ "--st": Math.min(k, 8) } as CSSProperties} onClick={() => onPick(l.id, "")}>
               <Img t={t} sizes="(max-width:560px) 92vw, 280px" className="chroma" />
-              <span className="nm">{l.name}</span>
+              <span className="ind-head">
+                <span className="nm">{l.name}</span>
+                <span className="ind-go" aria-hidden="true"><Icon.arrow /></span>
+              </span>
               <span className="ct">{l.cards.length} trends to act on, {b} blind spot{b === 1 ? "" : "s"}</span>
             </button>
           );
         })}
       </div>
-      <div className="roles" role="group" aria-label="Or start with your role">
+      <div className="roles" data-reveal="" role="group" aria-label="Or start with your role">
         <span>Or by role:</span>
         {CRAFTS.map((l) => <button key={l.id} className="fb" type="button" onClick={() => onPick("", l.id)}>{l.as}</button>)}
       </div>

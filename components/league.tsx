@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { LEAGUE, type LeagueRep, type Verdict } from "@/lib/data";
 import { VLAB } from "@/lib/format";
 import { Icon } from "./ui";
@@ -96,7 +96,7 @@ export function LeagueBand() {
   return (
     <section className="band" aria-labelledby="h-league">
       <div className="wrap">
-        <div className="head">
+        <div className="head" data-reveal="">
           <h2 id="h-league">Who called 2026 best</h2>
           <p>We took each report&apos;s own headline calls for 2026, up to six each, and checked them against what happened. <b>{R.length} reports made enough calls to rank.</b> A hit scores 100, a partial hit 50, a miss or the opposite 0. Bold calls are harder, so you can also rank them allowing for that.</p>
         </div>
@@ -107,18 +107,18 @@ export function LeagueBand() {
           <span className="sub">{by === "score" ? "Share of its calls that came true." : "Points above or below the average report making calls this bold."}</span>
         </div>
         <div className="podium">
-          <div>
+          <div data-reveal="" style={{ "--st": 0 } as CSSProperties}>
             <h3>Closest to what happened</h3>
             <ol className="plain">{top.map((r) => <Mini key={r.id} r={r} by={by} />)}</ol>
           </div>
-          <div>
+          <div data-reveal="" style={{ "--st": 1 } as CSSProperties}>
             <h3>Furthest off</h3>
             <ol className="plain">{bottom.map((r) => <Mini key={r.id} r={r} by={by} />)}</ol>
           </div>
-          <div className="lfacts">
+          <div className="lfacts" data-reveal="" style={{ "--st": 2 } as CSSProperties}>
             <h3>What separated them</h3>
             <p><b>Safe calls scored {sc(L.safe.score)}</b>, bold calls {sc(L.bold.score)}. Calling a change, a number or a date is harder than saying a visible trend will continue, so read a score next to how bold the report was.</p>
-            <ul className="plain kbars">
+            <ul className="plain kbars" data-bars="">
               {kinds.map((x) => (
                 <li key={x.k}><span>{x.label}</span><i style={{ width: `${x.score}%` }} /><b>{sc(x.score)}</b></li>
               ))}

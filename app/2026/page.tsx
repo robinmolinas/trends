@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { Count } from "@/components/count";
 import { LeagueBand } from "@/components/league";
 import { Img } from "@/components/ui";
@@ -15,11 +16,11 @@ export default function Page() {
     <>
     <section className="band first" aria-labelledby="h-26">
       <div className="wrap">
-        <div className="head">
+        <div className="head" data-reveal="">
           <h1 id="h-26">How the 2026 forecasts did</h1>
           <p><b>{good} of the {REPORT.length} trends</b> in the 2026 atlas came true or mostly true, and none missed outright. The market calls did far worse: interest rates, inflation, tariffs, gold and the dollar all missed or went the other way.</p>
         </div>
-        <div className="vbar" role="img" aria-label={`${TALLY.map((v) => `${v.n} ${VLAB[v.k]}`).join(", ")} out of ${NP} predictions`}>
+        <div className="vbar" data-bars="" role="img" aria-label={`${TALLY.map((v) => `${v.n} ${VLAB[v.k]}`).join(", ")} out of ${NP} predictions`}>
           {TALLY.map((v, k) => <span key={v.k} className={`v${k}`} style={{ flex: v.n }} />)}
         </div>
         <ul className="vlab" aria-hidden="true">
@@ -51,7 +52,7 @@ export default function Page() {
     <section className="band" aria-label="Markets, surprises and lessons">
       <div className="wrap">
         <div className="two flush-top">
-          <div>
+          <div data-reveal="" style={{ "--st": 0 } as CSSProperties}>
             <h3>The money calls missed</h3>
             <div className="tbl">
               <table>
@@ -60,14 +61,14 @@ export default function Page() {
               </table>
             </div>
           </div>
-          <div>
+          <div data-reveal="" style={{ "--st": 1 } as CSSProperties}>
             <h3>What nobody predicted</h3>
             <ul className="plain surp">{SURPRISES.map((s) => <li key={s}>{s}</li>)}</ul>
           </div>
         </div>
         <div className="lessons">
           <h3>Five lessons for reading the 2027 forecasts</h3>
-          {LESSONS.map(([h, b]) => <div key={h}><b>{h}</b>{b}</div>)}
+          {LESSONS.map(([h, b], k) => <div key={h} data-reveal="" style={{ "--st": k } as CSSProperties}><b>{h}</b>{b}</div>)}
         </div>
       </div>
     </section>
