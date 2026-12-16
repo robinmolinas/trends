@@ -180,10 +180,6 @@ export function Home({ ind: ind0 = "", craft: craft0 = "", tab: tab0 = "for" }: 
       <div className={"hero2" + (compact ? " compact" : "")}>
         <AtlasCanvas />
         <div className="wrap hc">
-          <div className="eyebrow">
-            <span className="ey-dots" aria-hidden="true"><i className="tech" /><i className="world" /><i className="people" /></span>
-            <span>2026 → 2027 Atlas · {TRENDS.length} trends · {NS} reports</span>
-          </div>
           <h1 aria-label={`${TITLE} ${SUB}`}>
             <span aria-hidden="true"><Split text={TITLE} /><span className="l2"><Split text={SUB} from={4} /></span></span>
           </h1>
