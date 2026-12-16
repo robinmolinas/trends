@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import { Bar, Toast } from "@/components/chrome";
+import { MotionRuntime } from "@/components/motion";
 import { CREDITS, NP } from "@/lib/data";
 import "./globals.css";
 
@@ -19,10 +20,16 @@ export const viewport: Viewport = {
   themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#0e0e13" }],
 };
 
+const THEME_INIT = `try{var t=localStorage.getItem("atlas-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={archivo.variable}>
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT }} />
+      </head>
       <body>
+        <MotionRuntime />
         <a className="skip" href="#main">Skip to content</a>
         <Bar />
         <main id="main">{children}</main>

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import type { Trend } from "@/lib/data";
 import { move } from "@/lib/format";
 
@@ -26,11 +26,14 @@ export const Icon = {
   role: () => <S w={1.9}><rect x="3" y="7.5" width="18" height="12.5" rx="2.5" /><path d="M8.5 7.5V5.8A1.8 1.8 0 0 1 10.3 4h3.4a1.8 1.8 0 0 1 1.8 1.8v1.7M3 13h18" /></S>,
   less: () => <S w={1.9}><circle cx="12" cy="12" r="9" /><path d="M12 7.5v9M8.5 13l3.5 3.5 3.5-3.5" /></S>,
   external: () => <S><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></S>,
+  sun: () => <S><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></S>,
+  moon: () => <S><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" /></S>,
 };
 
 export function Img({ t, sizes, eager, className }: { t: Trend; sizes: string; eager?: boolean; className?: string }) {
+  const style = className?.includes("chroma") ? ({ "--src": `url(${t.img})` } as CSSProperties) : undefined;
   return (
-    <span className={"im" + (className ? " " + className : "")}>
+    <span className={"im" + (className ? " " + className : "")} style={style}>
       {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized 480/960 webp, no optimiser needed */}
       <img src={t.img} srcSet={`${t.img} 480w, ${t.imgL} 960w`} sizes={sizes} alt={t.alt} width={480} height={480}
         loading={eager ? "eager" : "lazy"} decoding="async" fetchPriority={eager ? "high" : undefined} />

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { BY, LINKS, NS, NS26, SHARES, SOURCES26, SOURCES27, TRENDS, type Trend } from "@/lib/data";
 import { COL, FORCE, move, place, place26, q26, q27 } from "@/lib/format";
 import { fitMap, wrapName, type Bubble } from "@/lib/layout";
@@ -125,7 +125,7 @@ function Ranking({ bar }: { bar: React.ReactNode }) {
               return (
                 <g key={t.slug}>
                   {m != null ? <>
-                    <path data-s={t.slug} className={on(t.slug)} d={`M${g.x1} ${y1} C${(g.x1 + g.x2) / 2} ${y1} ${(g.x1 + g.x2) / 2} ${y2} ${g.x2} ${y2}`} fill="none" stroke={c} strokeWidth={Math.abs(m) >= 3 ? 3 : 1.6} strokeLinecap="round" />
+                    <path data-s={t.slug} pathLength={1} className={"rline" + (hl === t.slug ? " on" : "")} style={{ "--i": i } as CSSProperties} d={`M${g.x1} ${y1} C${(g.x1 + g.x2) / 2} ${y1} ${(g.x1 + g.x2) / 2} ${y2} ${g.x2} ${y2}`} fill="none" stroke={c} strokeWidth={Math.abs(m) >= 3 ? 3 : 1.6} strokeLinecap="round" />
                     <circle data-s={t.slug} className={on(t.slug)} cx={g.x1} cy={y1} r="4" fill={c} />
                   </> : null}
                   <circle data-s={t.slug} className={on(t.slug)} cx={g.x2} cy={y2} r={m == null ? 6 : 4} fill={c} />

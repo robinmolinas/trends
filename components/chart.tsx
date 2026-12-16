@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { TRENDS } from "@/lib/data";
 import { FORCE, moveKind, q26, q27 } from "@/lib/format";
 import { Chip, Img } from "./ui";
@@ -32,8 +32,8 @@ export function ChartGrid() {
       </div>
       <p className="vh" aria-live="polite">{shown.length} trends shown</p>
       <ul className="grid plain">
-        {shown.map((t) => (
-          <li key={t.slug}>
+        {shown.map((t, idx) => (
+          <li key={`${f}-${t.slug}`} className="card-in" style={{ "--st": Math.min(idx, 10) } as CSSProperties} data-force={t.force}>
             <Link className="tile card" href={`/trends/${t.slug}`}>
               <Img t={t} sizes="(max-width:560px) 46vw, 280px" />
               <span className="meta">
