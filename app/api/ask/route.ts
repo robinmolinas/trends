@@ -5,7 +5,13 @@ import { buildPack, cleanAnswer, parseJson, promptFor } from "@/lib/ask";
 export const runtime = "nodejs";
 export const maxDuration = 60;
 
-const FREE = ["google/gemma-4-31b-it:free", "openai/gpt-oss-120b:free"];
+const FREE = [
+  "google/gemma-4-31b-it:free",
+  "google/gemma-4-26b-a4b-it:free",
+  "z-ai/glm-5.3:free",
+  "openrouter/free",
+];
+
 const hits = new Map<string, number[]>();
 
 function limited(ip: string) {
@@ -18,21 +24,52 @@ function limited(ip: string) {
 
 const out = (body: object, status = 200) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
 
-async function call(model: string, prompt: string, key: string) {
+class UpstreamError extends Error {
+  status: number;
+  detail: string;
+  constructor(status: number, detail: string) {
+    super(`upstream ${status}`);
+    this.status = status;
+    this.detail = detail;
+  }
+}
+
+async function call(model: string, prompt: string, key: string, timeoutMs: number, useJsonFormat = true): Promise<string> {
+  const payload: Record<string, unknown> = {
+    model,
+    messages: [{ role: "user", content: prompt }],
+    temperature: 0.2,
+    max_tokens: 2600,
+  };
+  if (useJsonFormat) payload.response_format = { type: "json_object" };
+
   const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     headers: {
       authorization: `Bearer ${key}`,
       "content-type": "application/json",
-      "HTTP-Referer": process.env.SITE_URL || "https://trends-lime.vercel.app",
-      "X-Title": "Trends Atlas",
+      "HTTP-Referer": process.env.SITE_URL || process.env.OPENROUTER_SITE_URL || "https://trends-lime.vercel.app",
+      "X-Title": process.env.OPENROUTER_APP_NAME || "Trends Atlas",
     },
-    body: JSON.stringify({ model, messages: [{ role: "user", content: prompt }], temperature: 0.2, max_tokens: 1400, response_format: { type: "json_object" } }),
-    signal: AbortSignal.timeout(45_000),
+    body: JSON.stringify(payload),
+    signal: AbortSignal.timeout(timeoutMs),
   });
-  if (!r.ok) throw new Error(`upstream ${r.status}`);
+
+  if (!r.ok) {
+    const detail = (await r.text().catch(() => "")).slice(0, 220);
+    if (r.status === 400 && useJsonFormat) {
+      return call(model, prompt, key, timeoutMs, false);
+    }
+    throw new UpstreamError(r.status, detail);
+  }
+
   const d = await r.json();
-  return String(d?.choices?.[0]?.message?.content || "");
+  const content = d?.choices?.[0]?.message?.content;
+  if (typeof content === "string") return content;
+  if (Array.isArray(content)) {
+    return content.map((p: { text?: unknown }) => (typeof p?.text === "string" ? p.text : "")).join("\n");
+  }
+  return "";
 }
 
 export async function POST(req: Request) {
@@ -44,17 +81,32 @@ export async function POST(req: Request) {
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "local";
   if (limited(ip)) return out({ ok: false, code: "rate_limited" }, 429);
 
-  const key = process.env.OPENROUTER_API_KEY;
+  const key = process.env.OPENROUTER_API_KEY?.trim();
   if (!key) return out({ ok: false, code: "off" });
 
   const pack = buildPack(q, typeof body.ind === "string" ? body.ind : "", typeof body.craft === "string" ? body.craft : "");
   const prompt = promptFor(q, pack);
-  const want = process.env.ASK_MODEL && FREE.includes(process.env.ASK_MODEL) ? process.env.ASK_MODEL : FREE[0];
-  for (const model of [want, ...FREE.filter((m) => m !== want)]) {
+  const envModel = process.env.ASK_MODEL || process.env.KNOWLEDGE_GRAPH_LLM_MODEL || "";
+  const want = envModel && FREE.includes(envModel) ? envModel : FREE[0];
+  const queue = [want, ...FREE.filter((m) => m !== want)];
+  const deadline = Date.now() + 52_000;
+
+  for (const model of queue) {
+    const remaining = deadline - Date.now();
+    if (remaining < 5_000) break;
     try {
-      const answer = cleanAnswer(parseJson(await call(model, prompt, key)), pack);
+      const text = await call(model, prompt, key, Math.min(22_000, remaining));
+      const answer = cleanAnswer(parseJson(text), pack);
       if (answer) return out({ ok: true, answer, ev: pack.ev, model });
-    } catch { /* try the next free model */ }
+      console.error("[ask] invalid json response", { model, len: text.length });
+    } catch (e) {
+      if (e instanceof UpstreamError) {
+        console.error("[ask] openrouter error", { model, status: e.status, detail: e.detail });
+        if (e.status === 401 || e.status === 403) break;
+      } else {
+        console.error("[ask] request failed", { model, error: e instanceof Error ? e.message : String(e) });
+      }
+    }
   }
   return out({ ok: false, code: "upstream" });
 }
