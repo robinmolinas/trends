@@ -83,30 +83,121 @@ export type Answer = {
   gap?: string;
 };
 
+function resolveTrend(v: unknown, topSlugs: string[]): string | null {
+  const raw = String(v ?? "").trim();
+  if (!raw) return null;
+  if (BY[raw]) return raw;
+  const lower = raw.toLowerCase();
+  if (BY[lower]) return lower;
+  const norm = lower.replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  if (norm && BY[norm]) return norm;
+
+  const byName = TRENDS.find((t) => t.name.toLowerCase() === lower || t.title.toLowerCase() === lower);
+  if (byName) return byName.slug;
+
+  const topSet = new Set(topSlugs);
+  const topMatch = TRENDS.filter((t) => topSet.has(t.slug) && (t.slug.includes(norm) || norm.includes(t.slug) || t.name.toLowerCase().includes(lower)));
+  if (topMatch.length === 1) return topMatch[0].slug;
+
+  const anyMatch = TRENDS.filter((t) => (norm && (t.slug.includes(norm) || norm.includes(t.slug))) || t.name.toLowerCase().includes(lower));
+  if (anyMatch.length === 1) return anyMatch[0].slug;
+  return null;
+}
+
 /* Keep only what the evidence pack can back: known trends, known evidence ids, plain strings. */
 export function cleanAnswer(raw: unknown, pack: ReturnType<typeof buildPack>): Answer | null {
   if (!raw || typeof raw !== "object") return null;
-  const r = raw as Record<string, unknown>, ids = new Set(pack.ev.map((e) => e.id));
-  const cites = (v: unknown) => (Array.isArray(v) ? v.map(String).filter((x) => ids.has(x)).slice(0, 3) : []);
+  let r = raw as Record<string, unknown>;
+  for (const k of ["answer", "result", "data"]) {
+    if (!r.headline && !r.aware && r[k] && typeof r[k] === "object") {
+      r = r[k] as Record<string, unknown>;
+      break;
+    }
+  }
+  const ids = new Set(pack.ev.map((e) => e.id));
+  const cites = (v: unknown) =>
+    (Array.isArray(v) ? v : [])
+      .map((x) => {
+        const s = String(x).trim().replace(/^\[|\]$/g, "").toUpperCase();
+        return /^\d+$/.test(s) ? `E${s}` : s;
+      })
+      .filter((x) => ids.has(x))
+      .slice(0, 3);
   const str = (v: unknown, n: number) => (typeof v === "string" ? v.replace(/[–—]/g, ",").trim().slice(0, n) : "");
   const aware = (Array.isArray(r.aware) ? r.aware : [])
     .map((x) => x as Record<string, unknown>)
-    .filter((x) => x && BY[String(x.trend)] && str(x.point, 600))
+    .map((x) => ({
+      slug: resolveTrend(x?.trend, pack.top),
+      point: str(x?.point ?? x?.summary ?? x?.reason ?? x?.detail, 600),
+      cites: cites(x?.cites),
+    }))
+    .filter((x): x is { slug: string; point: string; cites: string[] } => Boolean(x.slug && x.point))
     .slice(0, 5)
-    .map((x) => ({ trend: String(x.trend), point: str(x.point, 600), cites: cites(x.cites) }));
+    .map((x) => ({ trend: x.slug, point: x.point, cites: x.cites }));
   const todo = (Array.isArray(r.do) ? r.do : [])
     .map((x) => x as Record<string, unknown>)
-    .filter((x) => x && str(x.action, 400))
-    .slice(0, 3)
-    .map((x) => ({ action: str(x.action, 400), trend: BY[String(x.trend)] ? String(x.trend) : undefined, cites: cites(x.cites) }));
+    .map((x) => ({
+      action: str(x?.action ?? x?.move ?? x?.step, 400),
+      trend: resolveTrend(x?.trend, pack.top) || undefined,
+      cites: cites(x?.cites),
+    }))
+    .filter((x) => Boolean(x.action))
+    .slice(0, 3);
   const headline = str(r.headline, 500);
   if (!headline || !aware.length) return null;
   return { headline, aware, do: todo, gap: str(r.gap, 400) || undefined };
 }
 
-/* Read a JSON object out of a model reply: whole reply, a fenced block, or first { to last }. */
-export function parseJson(text: string): unknown {
-  const tries = [text, (/```(?:json)?\s*([\s\S]*?)```/.exec(text) || [])[1], text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1)];
-  for (const t of tries) { if (!t) continue; try { return JSON.parse(t); } catch { /* next */ } }
+function tryJson(candidate: string): unknown {
+  const trimmed = candidate.trim();
+  if (!trimmed) return null;
+  for (const s of [trimmed, trimmed.replace(/,\s*([}\]])/g, "$1")]) {
+    try {
+      const parsed = JSON.parse(s);
+      if (parsed && typeof parsed === "object") return parsed;
+    } catch { /* try next */ }
+  }
   return null;
+}
+
+/* Read a JSON object out of a model reply: whole reply, fenced blocks, or balanced { ... } objects. */
+export function parseJson(text: string): unknown {
+  const cleaned = text.replace(/<think>[\s\S]*?<\/think>/gi, "").trim();
+  const direct = tryJson(cleaned);
+  if (direct) return direct;
+
+  const fenceRe = /```(?:json)?\s*([\s\S]*?)```/gi;
+  let fm: RegExpExecArray | null;
+  while ((fm = fenceRe.exec(cleaned))) {
+    const parsed = tryJson(fm[1]);
+    if (parsed) return parsed;
+  }
+
+  // Scan balanced { ... } objects, preferring one containing "headline" or "aware"
+  const objs: unknown[] = [];
+  let depth = 0, start = -1, inStr = false, esc = false;
+  for (let idx = 0; idx < cleaned.length; idx++) {
+    const ch = cleaned[idx];
+    if (inStr) {
+      if (esc) esc = false;
+      else if (ch === "\\") esc = true;
+      else if (ch === "\"") inStr = false;
+      continue;
+    }
+    if (ch === "\"") { inStr = true; continue; }
+    if (ch === "{") { if (depth === 0) start = idx; depth++; }
+    else if (ch === "}" && depth > 0) {
+      depth--;
+      if (depth === 0 && start !== -1) {
+        const parsed = tryJson(cleaned.slice(start, idx + 1));
+        if (parsed) {
+          const rec = parsed as Record<string, unknown>;
+          if (rec.headline || rec.aware) return parsed;
+          objs.push(parsed);
+        }
+        start = -1;
+      }
+    }
+  }
+  return objs[0] ?? null;
 }

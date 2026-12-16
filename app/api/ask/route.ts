@@ -6,10 +6,12 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const FREE = [
+  "openrouter/free",
+  "nvidia/nemotron-3.5-super-vl:free",
   "google/gemma-4-31b-it:free",
   "google/gemma-4-26b-a4b-it:free",
   "z-ai/glm-5.3:free",
-  "openrouter/free",
+  "recursive/flint-v1.1:free",
 ];
 
 const hits = new Map<string, number[]>();
@@ -34,14 +36,19 @@ class UpstreamError extends Error {
   }
 }
 
-async function call(model: string, prompt: string, key: string, timeoutMs: number, useJsonFormat = true): Promise<string> {
+type CallResult = { text: string; resolvedModel: string; finishReason: string };
+
+async function call(model: string, prompt: string, key: string, timeoutMs: number, structured = true): Promise<CallResult> {
   const payload: Record<string, unknown> = {
     model,
     messages: [{ role: "user", content: prompt }],
     temperature: 0.2,
-    max_tokens: 2600,
+    max_tokens: 3000,
   };
-  if (useJsonFormat) payload.response_format = { type: "json_object" };
+  if (structured) {
+    payload.response_format = { type: "json_object" };
+    payload.reasoning = { effort: "low", exclude: true };
+  }
 
   const r = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
@@ -57,7 +64,7 @@ async function call(model: string, prompt: string, key: string, timeoutMs: numbe
 
   if (!r.ok) {
     const detail = (await r.text().catch(() => "")).slice(0, 220);
-    if (r.status === 400 && useJsonFormat) {
+    if (r.status === 400 && structured) {
       return call(model, prompt, key, timeoutMs, false);
     }
     throw new UpstreamError(r.status, detail);
@@ -65,11 +72,16 @@ async function call(model: string, prompt: string, key: string, timeoutMs: numbe
 
   const d = await r.json();
   const content = d?.choices?.[0]?.message?.content;
-  if (typeof content === "string") return content;
-  if (Array.isArray(content)) {
-    return content.map((p: { text?: unknown }) => (typeof p?.text === "string" ? p.text : "")).join("\n");
-  }
-  return "";
+  const text = typeof content === "string"
+    ? content
+    : Array.isArray(content)
+      ? content.map((p: { text?: unknown }) => (typeof p?.text === "string" ? p.text : "")).join("\n")
+      : "";
+  return {
+    text,
+    resolvedModel: String(d?.model || model),
+    finishReason: String(d?.choices?.[0]?.finish_reason || ""),
+  };
 }
 
 export async function POST(req: Request) {
@@ -95,10 +107,18 @@ export async function POST(req: Request) {
     const remaining = deadline - Date.now();
     if (remaining < 5_000) break;
     try {
-      const text = await call(model, prompt, key, Math.min(22_000, remaining));
-      const answer = cleanAnswer(parseJson(text), pack);
-      if (answer) return out({ ok: true, answer, ev: pack.ev, model });
-      console.error("[ask] invalid json response", { model, len: text.length });
+      const res = await call(model, prompt, key, Math.min(22_000, remaining));
+      const parsed = parseJson(res.text);
+      const answer = cleanAnswer(parsed, pack);
+      if (answer) return out({ ok: true, answer, ev: pack.ev, model: res.resolvedModel });
+      console.error("[ask] invalid json response", {
+        model,
+        resolvedModel: res.resolvedModel,
+        finishReason: res.finishReason,
+        len: res.text.length,
+        parsedKeys: parsed && typeof parsed === "object" ? Object.keys(parsed as object) : null,
+        preview: res.text.slice(0, 260),
+      });
     } catch (e) {
       if (e instanceof UpstreamError) {
         console.error("[ask] openrouter error", { model, status: e.status, detail: e.detail });
