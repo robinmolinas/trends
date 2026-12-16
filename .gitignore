@@ -4,8 +4,12 @@ out
 .DS_Store
 .env
 .env.local
+.vercel
+*.tsbuildinfo
+next-env.d.ts
 raw/
 .playwright-mcp/
 .obsidian/
 .claude/
-*.png
+# screenshots at the root only; site images in public/ are kept
+/*.png

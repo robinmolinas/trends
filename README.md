@@ -1,3 +1,15 @@
+# Trends Atlas (2026 + 2027)
+
+On this branch the app is the combined Trends Atlas: For you briefs by industry and role, the 2027 trend chart, the 2026 report card with the predictor league, a map and the sources, plus Ask on a free OpenRouter model (`/api/ask`).
+
+- Run: `npm install && npm run dev`, or `npm run build && npm start`.
+- Data: `data/atlas.json` and `data/atlas26.json`, exported by `scripts/build_web.py` in the Trends_2027 working folder. The site does not read `wiki/` at build time.
+- Environment (all optional): `OPENROUTER_API_KEY` (without it Ask falls back to search results), `ASK_MODEL`, `SITE_URL`. See `.env.example`.
+
+The 2026 wiki in `wiki/` is kept as it was. The sections below describe the 2026 graph app that this branch replaces.
+
+---
+
 # 2026 Trends Atlas
 
 Interactive web app for your 2026 trend intelligence wiki.
