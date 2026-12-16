@@ -1,19 +1,77 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-type Force = "tech" | "world" | "people";
+interface PrismBand {
+  lightRgb: string;
+  darkRgb: string;
+  lightPeak: number;
+  darkPeak: number;
+  cxBase: number;
+  cxAmp1: number;
+  cxSpeed1: number;
+  cxAmp2: number;
+  cxSpeed2: number;
+  cxPhase: number;
+  cyBase: number;
+  cyAmp: number;
+  cySpeed: number;
+  sigmaX: number;
+  bandH: number;
+}
 
-const FORCE_LIGHT: Record<Force, { rgb: string; hex: string }> = {
-  tech: { rgb: "43, 76, 255", hex: "#2b4cff" },
-  world: { rgb: "255, 74, 33", hex: "#ff4a21" },
-  people: { rgb: "217, 154, 0", hex: "#d99a00" },
-};
-
-const FORCE_DARK: Record<Force, { rgb: string; hex: string }> = {
-  tech: { rgb: "112, 137, 255", hex: "#7089ff" },
-  world: { rgb: "255, 113, 77", hex: "#ff714d" },
-  people: { rgb: "255, 196, 20", hex: "#ffc414" },
-};
+const BANDS: PrismBand[] = [
+  {
+    lightRgb: "43, 76, 255",
+    darkRgb: "64, 102, 255",
+    lightPeak: 0.21,
+    darkPeak: 0.30,
+    cxBase: 0.28,
+    cxAmp1: 0.22,
+    cxSpeed1: 0.00018,
+    cxAmp2: 0.07,
+    cxSpeed2: 0.00009,
+    cxPhase: 0.0,
+    cyBase: 0.42,
+    cyAmp: 0.16,
+    cySpeed: 0.00021,
+    sigmaX: 0.27,
+    bandH: 0.74,
+  },
+  {
+    lightRgb: "255, 74, 33",
+    darkRgb: "255, 86, 46",
+    lightPeak: 0.16,
+    darkPeak: 0.22,
+    cxBase: 0.72,
+    cxAmp1: 0.21,
+    cxSpeed1: 0.00014,
+    cxAmp2: 0.06,
+    cxSpeed2: 0.00011,
+    cxPhase: 1.4,
+    cyBase: 0.48,
+    cyAmp: 0.18,
+    cySpeed: 0.00017,
+    sigmaX: 0.24,
+    bandH: 0.70,
+  },
+  {
+    lightRgb: "255, 190, 20",
+    darkRgb: "255, 196, 20",
+    lightPeak: 0.22,
+    darkPeak: 0.18,
+    cxBase: 0.50,
+    cxAmp1: 0.27,
+    cxSpeed1: 0.00021,
+    cxAmp2: 0.08,
+    cxSpeed2: 0.00013,
+    cxPhase: 2.8,
+    cyBase: 0.56,
+    cyAmp: 0.15,
+    cySpeed: 0.00019,
+    sigmaX: 0.26,
+    bandH: 0.72,
+  },
+];
 
 function isDarkTheme() {
   const dt = document.documentElement.dataset.theme;
@@ -23,22 +81,19 @@ function isDarkTheme() {
 }
 
 /**
- * Layered architectural background for the hero:
- * 1) Three slow-drifting wide color washes (.at-wash)
- * 2) DPR-aware Canvas 2D cartographic contour currents with tactile pointer deflection
- * 3) Subtle paper-grain overlay (.at-grain)
+ * Fluted Architectural Glass Prism background for the hero:
+ * Vertical optical glass flutes refracting three slow-drifting Bauhaus color
+ * columns (Klein Blue, Vermilion, Ochre Gold) with damped cursor light refraction.
  */
 export function AtlasCanvas() {
   const bgRef = useRef<HTMLDivElement>(null);
-  const washRef = useRef<HTMLDivElement>(null);
   const cvRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const bg = bgRef.current;
-    const wash = washRef.current;
     const cv = cvRef.current;
     const hero = bg?.parentElement;
-    if (!bg || !wash || !cv || !hero) return;
+    if (!bg || !cv || !hero) return;
 
     const ctx = cv.getContext("2d");
     if (!ctx) return;
@@ -54,7 +109,7 @@ export function AtlasCanvas() {
     let running = false;
     let dark = isDarkTheme();
 
-    // Pointer physics state (smoothed with spring-like lerp)
+    // Smooth damped cursor tracking for optical refraction
     let targetX = 0;
     let targetY = 0;
     let curX = 0;
@@ -72,168 +127,98 @@ export function AtlasCanvas() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
-    const evalCurveY = (
-      i: number,
-      count: number,
-      nx: number,
-      time: number
-    ): number => {
-      const normY = 0.08 + (i / Math.max(1, count - 1)) * 0.86 + Math.sin(i * 1.7) * 0.012;
-      const baseY = normY * H;
-      const amp1 = (10 + (i % 5) * 4.2) * (W < 640 ? 0.72 : 1);
-      const amp2 = (4.5 + ((i * 3) % 4) * 2.8) * (W < 640 ? 0.72 : 1);
-      const freq1 = 1.25 + (i % 4) * 0.36;
-      const freq2 = 2.7 + (i % 3) * 0.62;
-      const dir1 = i % 2 === 0 ? 1 : -1;
-      const dir2 = i % 2 === 0 ? -1 : 1;
-      const sp1 = dir1 * (0.00018 + (i % 5) * 0.000035);
-      const sp2 = dir2 * (0.00011 + (i % 3) * 0.00003);
-      const phase = i * 0.85;
-
-      let y =
-        baseY +
-        Math.sin(nx * Math.PI * 2 * freq1 + time * sp1 + phase) * amp1 +
-        Math.sin(nx * Math.PI * 2 * freq2 + time * sp2 + phase * 1.3) * amp2;
-
-      if (curActive > 0.002) {
-        const px = nx * W;
-        const dx = px - curX;
-        const dy = y - curY;
-        const dist2 = dx * dx + dy * dy;
-        if (dist2 < 48400) {
-          // 220px radius Gaussian deflection, capped around 19px
-          const falloff = Math.exp(-dist2 / (2 * 102 * 102));
-          const push = (dy >= 0 ? 1 : -1) * 19 * falloff * curActive;
-          y += push;
-        }
-      }
-      return y;
-    };
-
-    const makeStroke = (rgb: string, baseAlpha: number) => {
-      const g = ctx.createLinearGradient(0, 0, W, 0);
-      g.addColorStop(0, `rgba(${rgb}, 0)`);
-      g.addColorStop(0.14, `rgba(${rgb}, ${baseAlpha})`);
-      g.addColorStop(0.36, `rgba(${rgb}, ${(baseAlpha * 0.52).toFixed(3)})`);
-      g.addColorStop(0.5, `rgba(${rgb}, ${(baseAlpha * 0.36).toFixed(3)})`);
-      g.addColorStop(0.64, `rgba(${rgb}, ${(baseAlpha * 0.52).toFixed(3)})`);
-      g.addColorStop(0.86, `rgba(${rgb}, ${baseAlpha})`);
-      g.addColorStop(1, `rgba(${rgb}, 0)`);
-      return g;
-    };
-
     const drawFrame = (time: number) => {
       if (!W || !H) return;
       ctx.clearRect(0, 0, W, H);
 
-      // Smooth pointer state
-      curX += (targetX - curX) * 0.055;
-      curY += (targetY - curY) * 0.055;
-      curActive += (targetActive - curActive) * 0.055;
+      curX += (targetX - curX) * 0.065;
+      curY += (targetY - curY) * 0.065;
+      curActive += (targetActive - curActive) * 0.065;
 
-      // 1) Sparse architectural graticule (+) every ~96px
-      const step = W < 640 ? 84 : 96;
-      const offsetX = ((W % step) / 2) || step / 2;
-      const offsetY = ((H % step) / 2) || step / 2;
-      const baseTickRgb = dark ? "243, 243, 245" : "14, 14, 19";
-      const glowTickRgb = dark ? "147, 164, 255" : "43, 76, 255";
+      const fw = W < 640 ? 34 : 52;
+      const cols = Math.ceil(W / fw);
+      const ptrYNorm = Math.min(0.88, Math.max(0.12, curY / H));
 
-      ctx.lineWidth = 1;
-      for (let gx = offsetX; gx < W - 20; gx += step) {
-        const edgeFade = Math.min(1, gx / (W * 0.14), (W - gx) / (W * 0.14));
-        for (let gy = offsetY; gy < H - 20; gy += step) {
-          let glow = 0;
-          if (curActive > 0.004) {
-            const dx = gx - curX;
-            const dy = gy - curY;
-            const d2 = dx * dx + dy * dy;
-            if (d2 < 32400) {
-              glow = Math.exp(-d2 / (2 * 76 * 76)) * curActive;
-            }
+      // Precompute drifting band centers for this frame
+      const bandCenters = BANDS.map((b) => ({
+        cx:
+          b.cxBase +
+          Math.sin(time * b.cxSpeed1 + b.cxPhase) * b.cxAmp1 +
+          Math.cos(time * b.cxSpeed2 + b.cxPhase * 0.7) * b.cxAmp2,
+        rgb: dark ? b.darkRgb : b.lightRgb,
+        peak: dark ? b.darkPeak : b.lightPeak,
+      }));
+
+      for (let k = 0; k < cols; k++) {
+        const x = k * fw;
+        const fx = x + fw * 0.5;
+        const nx = fx / W;
+
+        // Per-flute optical refraction step so adjacent glass reeds step cleanly
+        const refract = Math.sin(k * 1.15 + time * 0.0004) * 0.014;
+        const distCenter = Math.abs(nx - 0.5) * 2;
+        const centerCalm = 0.62 + 0.38 * Math.pow(distCenter, 1.15);
+        const edgeFade = Math.min(1, nx / 0.08, (1 - nx) / 0.08);
+
+        let swell = 0;
+        if (curActive > 0.002) {
+          const dx = fx - curX;
+          const d2 = dx * dx;
+          if (d2 < 64800) {
+            swell = Math.exp(-d2 / (2 * 120 * 120)) * curActive;
           }
-          const baseA = (dark ? 0.065 : 0.048) * edgeFade;
-          if (glow > 0.04) {
-            ctx.strokeStyle = `rgba(${glowTickRgb}, ${(baseA + glow * 0.17).toFixed(3)})`;
-          } else {
-            ctx.strokeStyle = `rgba(${baseTickRgb}, ${baseA.toFixed(3)})`;
-          }
-          const arm = glow > 0.25 ? 4 : 3;
-          ctx.beginPath();
-          ctx.moveTo(gx - arm, gy);
-          ctx.lineTo(gx + arm, gy);
-          ctx.moveTo(gx, gy - arm);
-          ctx.lineTo(gx, gy + arm);
-          ctx.stroke();
-        }
-      }
-
-      // 2) Flowing cartographic contour currents
-      const count = W < 640 ? 12 : 18;
-      const sigForces = new Map<number, Force>([
-        [Math.round(count * 0.22), "tech"],
-        [Math.round(count * 0.5), "world"],
-        [Math.round(count * 0.78), "people"],
-      ]);
-
-      const palette = dark ? FORCE_DARK : FORCE_LIGHT;
-      const graphiteRgb = dark ? "243, 243, 245" : "14, 14, 19";
-      const graphiteAlpha = dark ? 0.095 : 0.09;
-      const graphiteStroke = makeStroke(graphiteRgb, graphiteAlpha);
-      const samples = W < 640 ? 48 : 76;
-
-      for (let i = 0; i < count; i++) {
-        const force = sigForces.get(i);
-        ctx.beginPath();
-        for (let s = 0; s <= samples; s++) {
-          const nx = s / samples;
-          const x = nx * W;
-          const y = evalCurveY(i, count, nx, time);
-          if (s === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
         }
 
-        if (force) {
-          const col = palette[force];
-          const forceAlpha = force === "tech" ? 0.36 : force === "world" ? 0.32 : 0.34;
-          ctx.strokeStyle = makeStroke(col.rgb, forceAlpha);
-          ctx.lineWidth = 1.35;
+        // 1) Refracted prismatic color columns inside each glass flute
+        for (let bIdx = 0; bIdx < BANDS.length; bIdx++) {
+          const b = BANDS[bIdx];
+          const bc = bandCenters[bIdx];
+          const dnx = nx + refract - bc.cx;
+          const hWeight = Math.exp(-(dnx * dnx) / (2 * b.sigmaX * b.sigmaX));
+          const alpha = bc.peak * hWeight * centerCalm * edgeFade * (1 + swell * 0.32);
+
+          if (alpha < 0.003) continue;
+
+          let cyNorm =
+            b.cyBase +
+            Math.sin(nx * 4.2 + time * b.cySpeed + bIdx * 1.7) * b.cyAmp;
+          if (swell > 0.01) {
+            cyNorm += (ptrYNorm - cyNorm) * 0.24 * swell;
+          }
+
+          const topY = (cyNorm - b.bandH * 0.55) * H;
+          const botY = (cyNorm + b.bandH * 0.55) * H;
+          const vg = ctx.createLinearGradient(0, topY, 0, botY);
+          vg.addColorStop(0, `rgba(${bc.rgb}, 0)`);
+          vg.addColorStop(0.42, `rgba(${bc.rgb}, ${alpha.toFixed(3)})`);
+          vg.addColorStop(0.58, `rgba(${bc.rgb}, ${alpha.toFixed(3)})`);
+          vg.addColorStop(1, `rgba(${bc.rgb}, 0)`);
+
+          ctx.fillStyle = vg;
+          ctx.fillRect(x, 0, fw + 0.6, H);
+        }
+
+        // 2) Cylindrical fluted glass specular edge & shadow trough
+        const sheen = ctx.createLinearGradient(x, 0, x + fw, 0);
+        if (dark) {
+          const rim = (0.075 + swell * 0.085) * edgeFade;
+          const mid = (0.018 + swell * 0.025) * edgeFade;
+          sheen.addColorStop(0, `rgba(255, 255, 255, ${rim.toFixed(3)})`);
+          sheen.addColorStop(0.14, `rgba(255, 255, 255, ${mid.toFixed(3)})`);
+          sheen.addColorStop(0.5, "rgba(255, 255, 255, 0)");
+          sheen.addColorStop(0.88, `rgba(0, 0, 0, ${(0.16 * edgeFade).toFixed(3)})`);
+          sheen.addColorStop(1, `rgba(0, 0, 0, ${(0.28 * edgeFade).toFixed(3)})`);
         } else {
-          ctx.strokeStyle = graphiteStroke;
-          ctx.lineWidth = 0.85;
+          const rim = (0.48 + swell * 0.26) * edgeFade;
+          const mid = (0.14 + swell * 0.10) * edgeFade;
+          sheen.addColorStop(0, `rgba(255, 255, 255, ${rim.toFixed(3)})`);
+          sheen.addColorStop(0.13, `rgba(255, 255, 255, ${mid.toFixed(3)})`);
+          sheen.addColorStop(0.5, "rgba(255, 255, 255, 0)");
+          sheen.addColorStop(0.88, `rgba(14, 14, 19, ${(0.028 * edgeFade).toFixed(3)})`);
+          sheen.addColorStop(1, `rgba(14, 14, 19, ${(0.052 * edgeFade).toFixed(3)})`);
         }
-        ctx.stroke();
-
-        // 3) Slow-gliding signal node along each signature current
-        if (force && !reduceQuery.matches) {
-          const nodeIdx = force === "tech" ? 0 : force === "world" ? 1 : 2;
-          const speed = 0.000032 + nodeIdx * 0.000009;
-          const progress = ((time * speed + nodeIdx * 0.33) % 1.12) - 0.06;
-          if (progress > 0.03 && progress < 0.97) {
-            const sx = progress * W;
-            const sy = evalCurveY(i, count, progress, time);
-            // Attenuate right behind center text so it stays calm
-            const edgeFade = Math.min(1, progress / 0.14, (1 - progress) / 0.14);
-            const centerDist = Math.abs(progress - 0.5);
-            const centerFade = centerDist < 0.22 ? 0.48 + (centerDist / 0.22) * 0.52 : 1;
-            const alpha = edgeFade * centerFade;
-
-            const col = palette[force];
-            const halo = ctx.createRadialGradient(sx, sy, 0, sx, sy, 13);
-            halo.addColorStop(0, `rgba(${col.rgb}, ${(0.38 * alpha).toFixed(3)})`);
-            halo.addColorStop(1, `rgba(${col.rgb}, 0)`);
-            ctx.fillStyle = halo;
-            ctx.beginPath();
-            ctx.arc(sx, sy, 13, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.globalAlpha = Math.min(0.88, 0.72 * alpha);
-            ctx.fillStyle = col.hex;
-            ctx.beginPath();
-            ctx.arc(sx, sy, 2.5, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.globalAlpha = 1;
-          }
-        }
+        ctx.fillStyle = sheen;
+        ctx.fillRect(x, 0, fw, H);
       }
     };
 
@@ -246,7 +231,6 @@ export function AtlasCanvas() {
 
     const syncRunState = () => {
       const shouldRun = inView && !document.hidden && !reduceQuery.matches;
-      wash.classList.toggle("off", !inView || document.hidden);
       if (shouldRun && !running) {
         running = true;
         raf = requestAnimationFrame(loop);
@@ -322,11 +306,6 @@ export function AtlasCanvas() {
 
   return (
     <div className="at-bg" ref={bgRef} aria-hidden="true">
-      <div className="at-wash" ref={washRef}>
-        <i className="aw1" />
-        <i className="aw2" />
-        <i className="aw3" />
-      </div>
       <canvas className="at-cv" ref={cvRef} />
       <div className="at-grain" />
     </div>
