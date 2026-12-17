@@ -555,3 +555,19 @@ footer .cred{font-size:13.5px;line-height:1.5}
   .filters.lkinds::-webkit-scrollbar{display:none}
   .filters.lkinds .fb{flex:none}
 }
+/* Colour key: what blue, red and yellow mean */
+.fkey{margin:0 0 22px;padding:16px 20px 18px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.fkey-h{margin:0 0 12px;font-size:14px;font-weight:700;color:var(--soft)}
+.fkey ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 28px}
+.fkey li{display:flex;gap:12px;align-items:flex-start}
+.fkey .sw{flex:none;width:30px;height:30px;border-radius:8px;margin-top:1px}
+.fkey .tech .sw{background:var(--blue)}.fkey .world .sw{background:var(--red)}.fkey .people .sw{background:var(--yel)}
+.fkey b{font-weight:800;font-size:16px}.fkey small{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;margin-left:4px}
+.fkey .fw{display:block;font-size:14px;line-height:1.4;color:var(--soft);margin-top:2px}
+.fkey.compact{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;min-height:44px;padding:6px 18px;margin:0;border-radius:999px;width:fit-content;max-width:100%}
+.fkey.compact .fkey-h{margin:0}.fkey.compact ul{display:flex;flex-wrap:wrap;gap:8px 20px}
+.fkey.compact ul{gap:6px 16px}.fkey.compact li{align-items:center;gap:7px}.fkey.compact .sw{width:14px;height:14px;border-radius:4px;margin:0}.fkey.compact b{font-size:14px}
+@media(max-width:760px){.fkey ul{grid-template-columns:1fr;gap:12px}}
+.mapl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px}
+.fkey.compact{border-width:1.5px;background:none}
+@media(max-width:560px){.fkey.compact{border:0;padding:0;min-height:0;border-radius:0;gap:6px 10px}.fkey.compact ul{gap:6px 12px}.fkey.compact b{font-size:13.5px}}

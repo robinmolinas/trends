@@ -70,8 +70,8 @@ export default async function Page({ params }: P) {
         </div>
       </div>
       <nav className="tp-nav" data-reveal="" aria-label="Other trends">
-        <Link className="ib" href={`/trends/${pv.slug}`} aria-label={`Previous: ${pv.name}`}><Icon.back /><span>{q27(pv.r27)}. {pv.name}</span></Link>
-        <Link className="ib" href={`/trends/${nx.slug}`} aria-label={`Next: ${nx.name}`}><span>{q27(nx.r27)}. {nx.name}</span><Icon.arrow /></Link>
+        <Link className="ib" href={`/trends/${pv.slug}`} aria-label={`Previous trend: ${q27(pv.r27)}. ${pv.name}`}><Icon.back /><span>{q27(pv.r27)}. {pv.name}</span></Link>
+        <Link className="ib" href={`/trends/${nx.slug}`} aria-label={`Next trend: ${q27(nx.r27)}. ${nx.name}`}><span>{q27(nx.r27)}. {nx.name}</span><Icon.arrow /></Link>
       </nav>
     </div>
   );

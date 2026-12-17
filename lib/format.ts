@@ -2,6 +2,12 @@ import { TRENDS, type Force, type Trend } from "./data";
 
 export const FORCE: Record<Force, string> = { tech: "Technology", world: "The world", people: "People" };
 export const COL: Record<Force, string> = { tech: "var(--blue)", world: "var(--red)", people: "var(--yel)" };
+/* What each colour stands for, in the words a newcomer needs. */
+export const FORCE_WHAT: Record<Force, string> = {
+  tech: "AI and what it runs on: agents, chips, robots, security and jobs.",
+  world: "The economy, energy, climate and supply chains.",
+  people: "How people live, shop, look after themselves and choose who to trust.",
+};
 export const GRADE: Record<string, [string, string]> = {
   Hit: ["g-hit", "Came true"],
   "Mostly hit": ["g-mostly", "Mostly came true"],

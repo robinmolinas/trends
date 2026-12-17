@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
-import { BY, CRAFTS, INDUSTRIES, LC, LI, NS, NS26, RP, TRENDS, type Lens } from "@/lib/data";
+import { BY, CRAFTS, INDUSTRIES, LC, LI, NS, RP, TRENDS, type Lens } from "@/lib/data";
 import { GRADE, place } from "@/lib/format";
 import { lensName, lensPath, setLens as saveLens } from "@/lib/lens";
 import { rankTrends, terms, stem, type Answer, type PackLine } from "@/lib/ask";

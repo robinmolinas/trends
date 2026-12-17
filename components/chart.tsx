@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { TRENDS } from "@/lib/data";
 import { FORCE, moveKind, q26, q27 } from "@/lib/format";
-import { Chip, Img } from "./ui";
+import { Chip, ForceKey, Img } from "./ui";
 
 const F: ([string, string, number] | null)[] = [
   ["all", "All", TRENDS.length],
@@ -23,6 +23,7 @@ export function ChartGrid() {
   const shown = TRENDS.filter((t) => f === "all" || moveKind(t) === f || t.force === f);
   return (
     <>
+      <ForceKey />
       <div className="filters" role="group" aria-label="Filter the chart">
         {F.map((x, k) => x ? (
           <button key={x[0]} className={"fb" + (isForce(x[0]) ? " " + x[0] : "")} type="button" aria-pressed={f === x[0]} onClick={() => setF(x[0])}>

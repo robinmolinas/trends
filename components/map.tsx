@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, 
 import { BY, LINKS, NS, NS26, SHARES, SOURCES26, SOURCES27, TRENDS, type Trend } from "@/lib/data";
 import { COL, FORCE, move, place, place26, q26, q27 } from "@/lib/format";
 import { fitMap, wrapName, type Bubble } from "@/lib/layout";
-import { Chip, Icon } from "./ui";
+import { Chip, ForceKey, Icon } from "./ui";
 
 type View = "rank" | "bub";
 type Yr = "2026" | "2027";
@@ -45,10 +45,15 @@ export function MapView({ view: view0 }: { view: View }) {
             ? <>What is first in people&apos;s minds, what is second, and how that changed: <b>every trend&apos;s place in 2026 joined to its place in 2027.</b> Click a name to open the trend.</>
             : <>Every trend as a bubble, sized by its share of that year&apos;s conversation. <b>Pick a bubble to see the trends that share its reports</b>, and switch years to watch the conversation move.</>}</p>
         </div>
-        {view === "rank" ? <Ranking bar={<ViewSwitch view={view} onChange={change} />} /> : <Bubbles bar={<ViewSwitch view={view} onChange={change} />} />}
+        {view === "rank" ? <Ranking bar={<MapTools view={view} onChange={change} />} /> : <Bubbles bar={<MapTools view={view} onChange={change} />} />}
       </div>
     </section>
   );
+}
+
+/* View switch with the colour key beside it, on one row. */
+function MapTools({ view, onChange }: { view: View; onChange: (v: View) => void }) {
+  return <div className="mapl"><ViewSwitch view={view} onChange={onChange} /><ForceKey compact /></div>;
 }
 
 function ViewSwitch({ view, onChange }: { view: View; onChange: (v: View) => void }) {
@@ -129,7 +134,7 @@ function Ranking({ bar }: { bar: React.ReactNode }) {
                     <circle data-s={t.slug} className={on(t.slug)} cx={g.x1} cy={y1} r="4" fill={c} />
                   </> : null}
                   <circle data-s={t.slug} className={on(t.slug)} cx={g.x2} cy={y2} r={m == null ? 6 : 4} fill={c} />
-                  <g className={"lab" + (hl === t.slug ? " on" : "")} data-s={t.slug} tabIndex={0} role="link" aria-label={`${t.name}, ${t.r26 == null ? "new" : "from " + t.r26} to ${t.r27}. Open the trend`}
+                  <g className={"lab" + (hl === t.slug ? " on" : "")} data-s={t.slug} tabIndex={0} role="link" aria-label={`${q27(t.r27)}. ${t.name}${g.narrow ? "" : " " + t.v27.toFixed(1) + "%"}, ${t.r26 == null ? "new in 2027" : "from " + q26(t.r26) + " in 2026"}. Open the trend`}
                     onClick={() => open(t.slug)} onKeyDown={(e) => key(e, t.slug)} onFocus={(e) => focus(t.slug, e.currentTarget)} onBlur={() => { setHl(null); setRd(null); }}>
                     <text x={g.x2 + 12} y={y2 + 4.5} fontSize={g.fs} fontWeight={m == null || Math.abs(m) >= 3 ? 700 : 400}>
                       {q27(t.r27)}. {g.tr(t.name)}{g.narrow ? null : <tspan className="s" fontWeight="400"> {t.v27.toFixed(1)}%</tspan>}
@@ -211,7 +216,7 @@ function Bubbles({ bar }: { bar: React.ReactNode }) {
               <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r={r.toFixed(1)} fill={COL[tt.force]} stroke="var(--bg)" strokeWidth="1.5" />
               {lines ? (
                 <text x={x.toFixed(1)} y={(y - (lines.length - 1) * fs * 0.58 + fs * 0.35).toFixed(1)} textAnchor="middle" fontSize={fs.toFixed(1)} fontWeight="800" fill={tt.force === "tech" ? "#fff" : "#0e0e13"}>
-                  {lines.map((l, k) => <tspan key={k} x={x.toFixed(1)} dy={k ? fs * 1.12 : 0}>{l}</tspan>)}
+                  {lines.map((l, k) => <tspan key={k} x={x.toFixed(1)} dy={k ? fs * 1.12 : 0}>{l}{k < lines.length - 1 ? " " : ""}</tspan>)}
                 </text>
               ) : null}
             </g>

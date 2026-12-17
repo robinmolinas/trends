@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
-import type { Trend } from "@/lib/data";
-import { move } from "@/lib/format";
+import { TRENDS, type Force, type Trend } from "@/lib/data";
+import { FORCE, FORCE_WHAT, move } from "@/lib/format";
 
 /* One icon family: 24px grid, 2px round strokes. */
 const S = ({ children, w = 2 }: { children: ReactNode; w?: number }) => (
@@ -38,6 +38,25 @@ export function Img({ t, sizes, eager, className }: { t: Trend; sizes: string; e
       <img src={t.img} srcSet={`${t.img} 480w, ${t.imgL} 960w`} sizes={sizes} alt={t.alt} width={480} height={480}
         loading={eager ? "eager" : "lazy"} decoding="async" fetchPriority={eager ? "high" : undefined} />
     </span>
+  );
+}
+
+const FORCES: Force[] = ["tech", "world", "people"];
+
+/* Colour key: what blue, red and yellow mean wherever trends are coloured. */
+export function ForceKey({ compact }: { compact?: boolean }) {
+  return (
+    <div className={"fkey" + (compact ? " compact" : "")}>
+      <p className="fkey-h">{compact ? "Colour:" : "Colour shows what drives each trend"}</p>
+      <ul className="plain">
+        {FORCES.map((f) => (
+          <li key={f} className={f}>
+            <i className="sw" aria-hidden="true" />
+            <span><b>{FORCE[f]}</b>{compact ? null : <> <small>{TRENDS.filter((t) => t.force === f).length} trends</small><span className="fw">{FORCE_WHAT[f]}</span></>}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
