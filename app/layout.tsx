@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: { default: "Trends Atlas: what 2027 means for you", template: "%s · Trends Atlas" },
   description: "What the 2027 trends mean for your industry and role, how the 2026 forecasts did, and every trend from two years of published reports.",
+  authors: [{ name: "Robin Molinas" }],
+  creator: "Robin Molinas",
   openGraph: { type: "website", siteName: "Trends Atlas", images: ["/img/sovereign-ai-compute-960.webp"] },
 };
 
@@ -51,6 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 </div>
               </details>
             </div>
+            <p className="colophon">Built by Robin Molinas · Trends Atlas</p>
           </div>
         </footer>
         <Toast />
